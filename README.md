@@ -149,8 +149,6 @@ The tests start a temporary in-memory MongoDB, so they never touch your real dat
 
 ## Screenshots
 
-<!-- Add your screenshots to docs/screenshots/ and update the paths below -->
-
 | Dashboard | Applications |
 |---|---|
 | ![Dashboard](docs/screenshots/dashboard.png) | ![Applications](docs/screenshots/applications.png) |
@@ -158,10 +156,6 @@ The tests start a temporary in-memory MongoDB, so they never touch your real dat
 | Add / edit form with validation | Login |
 |---|---|
 | ![Form](docs/screenshots/form.png) | ![Login](docs/screenshots/login.png) |
-
-**Demo video:** <!-- paste your Loom / Google Drive link here -->
-
-## AI development experience (Code0)
 
 ## AI development experience (Code0)
 
@@ -171,24 +165,11 @@ I used Code0 inside VS Code with OpenRouter's free models. I used it in three wa
 |---|---|---|---|---|
 | 1 | Understanding the request flow | Chat traced the "add application" path across 12 files, from `ApplicationForm.jsx` to MongoDB (1m 19s, 23 tool calls) | Checked each step against the code. It **missed the `protect` auth middleware** (`router.use(protect)` in `applicationRoutes.js`) and listed validation **after** the controller, although `createRules, validate` run before it | Accurate picture of the request flow; learned to check AI explanations against the route definitions |
 | 2 | Debugging a filter bug | Found that `handleQuickStatus` in `Applications.jsx` updated the card locally without re-applying the active filter; proposed re-fetching the list with the current filters | Reproduced the bug first (filter "Applied", change a card to "Assessment": the card stayed). Reviewed the fix, then tested it in the browser | Bug fixed: the card now leaves the filtered list after a status change |
-| 3 | Security review | ... | ... | ... |
+| 3 | Security review|  Reviewed auth middleware and both controllers. Confirmed every read/write is scoped to `req.user._id`; rated risk "medium" and flagged 3 gaps (search leaking other users' data, token id spoofing, missing `user` validator) | Checked each gap against the code: search is AND-ed with the `user` filter in `listApplications`; `jwt.verify` rejects tokens not signed with `JWT_SECRET`; `pickEditable` drops a client-sent `user` field (covered by the "ignores attempts to set the owner field" test). All 3 were false positives, so I declined the proposed fixes | Ownership enforcement confirmed; no code changes needed. Real remaining risks (localStorage tokens, no rate limiting) are listed under Known limitations |
 
 ![Code0 task 1](docs/screenshots/code0-task1.png)
 ![Code0 task 2](docs/screenshots/code0-task2.png)
-
-### How I used Code0
-
-_Write 3–4 sentences on how Code0 fitted into your workflow: which features you used (chat, Planned mode, the specialist agents, Code Graph) and what you found most and least useful._
-
-### Specific tasks
-
-| # | Task | What Code0 did | What I verified or changed | Outcome |
-|---|---|---|---|---|
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-| 4 | | | | |
-| 5 | | | | |
+![Code0 task 3](docs/screenshots/code0-task3.png)
 
 ## Known limitations
 
