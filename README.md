@@ -163,12 +163,18 @@ The tests start a temporary in-memory MongoDB, so they never touch your real dat
 
 ## AI development experience (Code0)
 
-<!--
-Fill this in yourself, based on what you actually did with Code0.
-For each task, write: what you asked Code0, what it produced,
-what you checked or changed yourself, and the final outcome.
-Add a screenshot for each one if you can (docs/screenshots/code0-*.png).
--->
+## AI development experience (Code0)
+
+I used Code0 inside VS Code with OpenRouter's free models. I used it in three ways: to map how a request flows through the code, to find the root cause of a UI bug, and to review the API for security problems. For each task, I checked its output against the code and the running app before accepting anything. It was useful for quickly finding the right files, but it was not always complete, so verifying it was necessary.
+
+| # | Task | What Code0 did | What I verified or changed | Outcome |
+|---|---|---|---|---|
+| 1 | Understanding the request flow | Chat traced the "add application" path across 12 files, from `ApplicationForm.jsx` to MongoDB (1m 19s, 23 tool calls) | Checked each step against the code. It **missed the `protect` auth middleware** (`router.use(protect)` in `applicationRoutes.js`) and listed validation **after** the controller, although `createRules, validate` run before it | Accurate picture of the request flow; learned to check AI explanations against the route definitions |
+| 2 | Debugging a filter bug | Found that `handleQuickStatus` in `Applications.jsx` updated the card locally without re-applying the active filter; proposed re-fetching the list with the current filters | Reproduced the bug first (filter "Applied", change a card to "Assessment": the card stayed). Reviewed the fix, then tested it in the browser | Bug fixed: the card now leaves the filtered list after a status change |
+| 3 | Security review | ... | ... | ... |
+
+![Code0 task 1](docs/screenshots/code0-task1.png)
+![Code0 task 2](docs/screenshots/code0-task2.png)
 
 ### How I used Code0
 

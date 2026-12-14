@@ -69,8 +69,14 @@ export default function Applications() {
 
   const handleQuickStatus = async (app, newStatus) => {
     try {
-      const updated = await updateApplication(app._id, { status: newStatus });
-      setApplications((list) => list.map((a) => (a._id === updated._id ? updated : a)));
+      await updateApplication(app._id, { status: newStatus });
+      const refreshed = await fetchApplications({
+        status: status || undefined,
+        search: search || undefined,
+        sort,
+      });
+      setApplications(refreshed);
+      setError('');
     } catch (err) {
       setError(getErrorMessage(err));
     }

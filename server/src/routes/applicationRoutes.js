@@ -13,9 +13,7 @@ const protect = require('../middleware/auth');
 
 const router = express.Router();
 
-router.use(protect); // every route below requires a logged-in user
-
-// "/stats" must come before "/:id", otherwise "stats" would be treated as an id.
+router.use(protect); 
 router.get('/stats', getStats);
 
 router.route('/')
